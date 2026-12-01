@@ -19,7 +19,8 @@ Trigger physical ATX actions on your target computer:
 ### 📊 Diagnostics & Telemetry
 Real-time telemetry and hardware monitoring from the PiKVM KVMD API:
 *   **CPU Temperature**: Reports the PiKVM SoC temperature in degrees Celsius.
-*   **Fan Speed**: Reports cooling fan rotation speed (RPM).
+*   **Fan Speed**: Reports the cooling fan duty in percent (%). The unit never changes.
+*   **Fan RPM**: Reports the fan rotation speed in RPM from the hall sensor. It is created only when the PiKVM reports an RPM value, and it is disabled by default: enable it under Settings > Devices & services > Entities.
 *   **Boot Time**: Calculates the host boot timestamp from KVMD uptime telemetry.
 *   **KVMD Version**: Displays the running version of the PiKVM daemon.
 
@@ -67,7 +68,8 @@ Track sub-services and physical server states:
 | Entity Name | Device Class | State Class | Unit | Icon |
 | :--- | :--- | :--- | :--- | :--- |
 | **CPU Temperature** | `temperature` | `measurement` | °C | `mdi:thermometer` |
-| **Fan Speed** | — | `measurement` | RPM | `mdi:fan` |
+| **Fan Speed** | — | `measurement` | % | `mdi:fan` |
+| **Fan RPM** (disabled by default; only when the PiKVM reports RPM) | — | `measurement` | RPM | `mdi:fan` |
 | **Boot Time** | `timestamp` | — | UTC | `mdi:clock-start` |
 | **KVMD Version** | — | — | — | `mdi:information-outline` |
 
